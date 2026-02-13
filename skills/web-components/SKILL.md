@@ -42,6 +42,8 @@ metadata:
   - `src/components/` webcomponents folder
   - `src/modules/` reusable and utilities modules JS
 - Each module does one thing (DOM wiring, module state, rendering, API, utilities...)
+- WebComponents (JS/CSS) using PascalCase file naming
+- Modules using camelCase method file naming
 - Avoid global mutable state. If state is needed, encapsulate it in a module and expose minimal functions.
 
 ### 2) HTML guidelines
@@ -52,9 +54,10 @@ metadata:
 ### 3) DOM guidelines
 
 - Use `CSSStyleSheet` API for create styles instead string templates.
-- Use `import` attributes `with` for load external stylesheet in webcomponents.
-- Use `setHTMLUnsafe()` instead `innerHTML`
-- Use modern DOM API for add elements: `append()`, `prepend()`, `before()`, `after()`.
+- Prefer `import` attributes `with` over `new CSSStyleSheet()`. Prefer `new CSSStyleSheet()` over plain string templates.
+- Use `querySelector*()` API instead `getElement*()` API.
+- Use `setHTMLUnsafe()` / `getHTML()` instead `innerHTML`.
+- Prefer modern DOM API for add elements: `append()`, `prepend()`, `before()`, `after()`. Else, `insertAdjacent*()` over old API `appendChild()`.
 
 ### 4) CSS guidelines
 
@@ -81,6 +84,7 @@ When finishing work, ensure:
 
 - No console errors/warnings caused by changes
 - All referenced assets resolve (paths/imports)
+- Review the imported items to check if they are being used
 - Feature works with keyboard and without requiring a framework runtime
 
 ## Suggested scripts

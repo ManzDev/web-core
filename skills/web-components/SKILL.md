@@ -42,9 +42,11 @@ metadata:
   - `src/components/` webcomponents folder
   - `src/modules/` reusable and utilities modules JS
 - Each module does one thing (DOM wiring, module state, rendering, API, utilities...)
-- WebComponents (JS/CSS) using PascalCase file naming
-- Modules using camelCase method file naming
 - Avoid global mutable state. If state is needed, encapsulate it in a module and expose minimal functions.
+
+- Use always this name convention for filenames:
+  - `src/components/` components should use PascalCase. Class name should match with filename. Same with css files.
+  - `src/modules/` modules should use camelCase. Function names should match with filename.
 
 ### 2) HTML guidelines
 
